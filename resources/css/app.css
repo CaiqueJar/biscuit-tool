@@ -40,6 +40,17 @@
     --color-muted: #526b78;
     --color-disabled: #edf2f5;
 
+    /* Estados: base (preenchimento), strong (hover e texto) e tint (fundo). */
+    --color-danger: #c13b42;
+    --color-danger-strong: #6f181e;
+    --color-danger-tint: #ffeeed;
+    --color-success: #1a8656;
+    --color-success-strong: #07492c;
+    --color-success-tint: #e8f7ed;
+    --color-warning: #f2bb31; /* use com text-ink; nunca com texto branco */
+    --color-warning-strong: #624902;
+    --color-warning-tint: #fcf1dc;
+
     /* Raios: controles 8 px (lg), cards 16 px (2xl), destaques 24 px (3xl). */
     --radius-lg: 0.5rem;
     --radius-2xl: 1rem;
@@ -92,6 +103,11 @@
 }
 
 @layer components {
+    /* Largura da página: 1.440 px com margens de 72 px = 1.296 px de conteúdo. */
+    .content {
+        @apply mx-auto w-full max-w-360 px-6 lg:px-18;
+    }
+
     /* Botões: combine .btn com uma variante. */
     .btn {
         @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-5 py-2 text-sm font-medium transition-colors;
@@ -120,10 +136,10 @@
     }
 
     .field {
-        @apply block min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted;
+        @apply mb-1 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted;
 
         &[aria-invalid='true'] {
-            @apply border-brand ring-1 ring-brand;
+            @apply border-danger ring-1 ring-danger;
         }
 
         &:focus {
@@ -140,7 +156,7 @@
     }
 
     .field-error {
-        @apply text-xs text-brand;
+        @apply text-xs text-danger;
 
         &::before {
             content: '! ';
