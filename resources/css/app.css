@@ -4,8 +4,174 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+    /* Tipografia: Sora é a única família do projeto. */
+    --font-*: initial;
+    --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+    --default-mono-font-family: var(--font-sans);
+
+    /* Escala tipográfica: tamanho / altura de linha. */
+    --text-*: initial;
+    --text-xs: 0.75rem; /* 12 / 18: legendas e ajuda */
+    --text-xs--line-height: 1.125rem;
+    --text-sm: 0.875rem; /* 14 / 20: botões, rótulos e navegação */
+    --text-sm--line-height: 1.25rem;
+    --text-base: 0.9375rem; /* 15 / 24: texto corrido */
+    --text-base--line-height: 1.5rem;
+    --text-lg: 1.1875rem; /* 19 / 28: subtítulos */
+    --text-lg--line-height: 1.75rem;
+    --text-xl: 1.625rem; /* 26 / 36: títulos de seção */
+    --text-xl--line-height: 2.25rem;
+    --text-2xl: 2.25rem; /* 36 / 46: títulos de página */
+    --text-2xl--line-height: 2.875rem;
+    --text-3xl: 3.25rem; /* 52 / 64: destaques */
+    --text-3xl--line-height: 4rem;
+
+    /* Paleta */
+    --color-brand: #003459; /* marca, títulos e hover */
+    --color-surface: #ffffff; /* superfícies */
+    --color-accent: #00a7e1; /* destaques, progresso e foco; nunca texto pequeno */
+    --color-ink: #00171f; /* texto principal e estado pressionado */
+    --color-action: #007ea7; /* ações primárias */
+
+    /* Tons de apoio */
+    --color-canvas: #f5f9fb;
+    --color-tint: #e9f5fa;
+    --color-line: #d9e5eb;
+    --color-muted: #526b78;
+    --color-disabled: #edf2f5;
+
+    /* Raios: controles 8 px (lg), cards 16 px (2xl), destaques 24 px (3xl). */
+    --radius-lg: 0.5rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+
+    /* Sombras: suave (sm) e elevada (lg). */
+    --shadow-*: initial;
+    --shadow-sm: 0 4px 16px 0 rgb(0 52 89 / 6%);
+    --shadow-lg: 0 12px 32px 0 rgb(0 52 89 / 12%);
+
+    /* Largura do conteúdo: 1.296 px (max-w-page). */
+    --container-page: 81rem;
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+    }
+
+    body {
+        @apply bg-surface text-base text-ink;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply text-brand;
+    }
+
+    h1 {
+        @apply text-2xl;
+    }
+
+    h2 {
+        @apply text-xl font-medium;
+    }
+
+    h3 {
+        @apply text-lg font-semibold;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-accent;
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        @apply accent-action;
+    }
+}
+
+@layer components {
+    /* Botões: combine .btn com uma variante. */
+    .btn {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-5 py-2 text-sm font-medium transition-colors;
+
+        &:disabled,
+        &[aria-disabled='true'] {
+            @apply pointer-events-none border-transparent bg-disabled text-muted;
+        }
+    }
+
+    .btn-primary {
+        @apply bg-action text-white hover:bg-brand active:bg-ink;
+    }
+
+    .btn-secondary {
+        @apply border-line bg-surface text-brand hover:border-brand active:border-ink active:text-ink;
+    }
+
+    .btn-tint {
+        @apply bg-tint text-brand hover:bg-line active:text-ink;
+    }
+
+    /* Campos: aria-invalid="true" ativa o estado de erro. */
+    .label {
+        @apply text-sm font-medium text-brand;
+    }
+
+    .field {
+        @apply block min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted;
+
+        &[aria-invalid='true'] {
+            @apply border-brand ring-1 ring-brand;
+        }
+
+        &:focus {
+            @apply border-accent ring-1 ring-accent outline-hidden;
+        }
+
+        &:disabled {
+            @apply cursor-not-allowed bg-disabled text-muted;
+        }
+    }
+
+    .field-hint {
+        @apply text-xs text-muted;
+    }
+
+    .field-error {
+        @apply text-xs text-brand;
+
+        &::before {
+            content: '! ';
+        }
+    }
+
+    /* Cards */
+    .card {
+        @apply rounded-2xl border border-line bg-surface p-6 shadow-sm;
+    }
+
+    .card-featured {
+        @apply rounded-3xl shadow-lg;
+    }
+
+    /* Status: sempre com texto e sinal visual, nunca apenas cor. */
+    .badge {
+        @apply inline-flex min-h-11 items-center gap-1.5 rounded-full bg-tint px-3 text-sm font-medium text-brand;
+    }
+
+    /* Identificador de seção, como "01 / CORES". */
+    .eyebrow {
+        @apply text-xs text-action uppercase;
+    }
+
+    /* Navegação: aria-current="page" marca o item ativo. */
+    .nav-link {
+        @apply inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-brand;
+
+        &[aria-current='page'] {
+            @apply font-medium text-action;
+        }
+    }
 }
